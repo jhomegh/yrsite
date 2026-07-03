@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag - YR Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <style>
+        /* --- 蘋果官方全域設定 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #f5f5f7; /* 蘋果招牌明亮淺灰底色 */
+            color: #1d1d1f;            /* 官方深灰黑 */
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        /* --- 1. 頂部全域毛玻璃導覽列 (全站完美對齊) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(22, 22, 23, 0.8); 
+            backdrop-filter: blur(20px);       
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10000;                    
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar_container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 100%;
+        }
+
+        .nav-inner-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            height: 18px; 
+            filter: brightness(0) invert(1); /* 純白精緻 Logo */
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 40px; 
+        }
+
+        .navbar ul li a {
+            color: #f5f5f7;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .navbar ul li a:hover {
+            opacity: 1;
+        }
+
+        .navbar_icons a {
+            color: #f5f5f7;
+            font-size: 13px;
+            opacity: 0.8;
+            position: relative;
+        }
+
+        .quantity {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #0071e3; 
+            color: white;
+            font-size: 9px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 14px;
+        }
+
+        /* --- 2. 購物車主體區塊布局 --- */
+        .cart-wrapper {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 90px 22px 100px 22px; /* 留出空間給置頂導覽列 */
+        }
+
+        /* 雙欄響應式布局：左側商品列表，右側結帳面板 */
+        .cart-layout {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            margin-top: 30px;
+        }
+
+        /* 標題設計 */
+        .section-header {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1d1d1f;
+        }
+
+        .section-header span {
+            color: #86868b;
+        }
+
+        /* 左側：精緻單品清單 */
+        .cart-items-list {
+            flex: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 捨棄 Table，改用 Apple Store 風格的橫向單品卡片線條 */
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid #d2d2d7; /* 蘋果官方細單品分割線 */
+        }
+
+        .cart-img-wrapper {
+            width: 100px;
+            height: 100px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 24px;
+        }
+
+        .cart-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1d1d1f;
+        }
+
+        /* 移除商品按鈕：優雅的微調 */
+        .remove-form button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #86868b;
+            padding: 8px;
+            margin-left: 20px;
+            transition: color 0.2s;
+        }
+
+        .remove-form button:hover {
+            color: #ff3b30; /* 蘋果警告紅 */
+        }
+
+        /* 右側：懸浮摘要結帳面板 */
+        .cart-summary-panel {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+            position: sticky;
+            top: 80px; /* 滾動時會自動固定在右側 */
+        }
+
+        .summary-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 14px;
+            color: #6e6e73;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e5e5ea;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        /* 蘋果標準大藍膠囊按鈕 */
+        .btn-purchase {
+            width: 100%;
+            background-color: #0071e3;
+            color: #ffffff;
+            border: none;
+            padding: 16px 0;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            margin-top: 24px;
+            text-align: center;
+            display: block;
+        }
+
+        .btn-purchase:hover {
+            background-color: #0077ed;
+        }
+
+        .btn-purchase:active {
+            transform: scale(0.99);
+        }
+
+        /* 提示購物車為空時的優雅樣式 */
+        .empty-cart-text {
+            font-size: 18px;
+            color: #86868b;
+            padding: 40px 0;
+        }
+
+        /* --- 3. 全域一體化深色頁尾 --- */
+        #footer {
+            background-color: #000000;
+            padding: 60px 22px 40px 22px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer_content a {
+            margin: 0 16px;
+            color: #86868b;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+
+        .footer_content a:hover {
+            color: #ffffff;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #424245;
+        }
+
+        /* 響應式：手機板面自適應切換為上下單欄 */
+        @media (max-width: 820px) {
+            .cart-layout {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .cart-summary-panel {
+                width: 100%;
+                position: static;
+            }
+            .navbar ul {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar_container">
+            <div class="nav-inner-flex">
+                <a href="{{url_for('views.home')}}">
+                    <img src="{{ url_for('static', filename='images/logo.png')}}" class="logo" alt="Logo">
+                </a>
+                <ul>
+                    <li><a href="{{url_for('views.home')}}">首頁</a></li>
+                    <li><a href="{{url_for('views.about')}}">About</a></li>
+                    <li><a href="{{url_for('auth.shop')}}">商城</a></li>
+                    <li><a href="{{url_for('views.contact')}}">聯絡我們</a></li>
+                    <li><a href="{{url_for('auth.login')}}">{{ lgin }}</a></li>
+                </ul>
+                <div class="navbar_icons">
+                    <a href="{{url_for('auth.Shopping_Cart')}}">
+                        <i class="fa-solid fa-bag-shopping fa-lg"></i>
+                        <span class="quantity"><i class="fa-solid fa-exclamation"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="cart-wrapper">
+        <h2 class="section-header">這是您的 <span>購物袋。</span></h2>
+
+        <div class="cart-layout">
+            <div class="cart-items-list">
+                {% if cart_items %}
+                    {% for product in cart_items %}
+                        <div class="cart-item-row">
+                            <div class="cart-img-wrapper">
+                                <img class="cart-img" src="{{url_for('static', filename='images/Shop_Products/' + product.image_path)}}" alt="{{product.product_name}}">
+                            </div>
+                            
+                            <div class="cart-item-info">
+                                <div>
+                                    <h3 class="product-name">{{product.product_name}}</h3>
+                                </div>
+                                <div style="display: flex; align-items: center;">
+                                    <span class="product-price">${{product.price}}</span>
+                                    
+                                    <form action="/Shopping-cart" method="POST" class="remove-form">
+                                        <input type="hidden" name="delete" value="{{product.id}}" />
+                                        <button type="submit" title="移除此項目">
+                                            <i class="fa-solid fa-trash-can fa-lg"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-cart-text">您的購物袋空空如也。</p>
+                {% endif %}
+            </div>
+
+            <div class="cart-summary-panel">
+                <h3 class="summary-title">訂單摘要</h3>
+                <div class="summary-row">
+                    <span>商品小計</span>
+                    <span>${{total_price}}</span>
+                </div>
+                <div class="summary-row">
+                    <span>運費</span>
+                    <span>免費</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>總計</span>
+                    <span>${{total_price}}</span>
+                </div>
+
+                <button class="btn-purchase" type="button" onclick="pc()">確認下單</button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer">
+        <div class="footer_content">
+            <a href="https://www.youtube.com/watch?v=ZCBdne4siKc" target="_blank"><i class="fa-brands fa-square-youtube fa-xl"></i></a>
+            <a href="https://www.instagram.com/danielleguizio/" target="_blank"><i class="fa-brands fa-square-instagram fa-xl"></i></a>
+            <a href="https://www.facebook.com/DANIELLEGUIZIOOfficial/" target="_blank"><i class="fa-brands fa-square-facebook fa-xl"></i></a>
+            <a href="https://twitter.com/danielleguizio" target="_blank"><i class="fa-brands fa-square-twitter fa-xl"></i></a>
+            
+            <div class="copyright">
+                Copyright © 2026 YR Studio. 保留一切權利。
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function pc() {
+            let datas = {};
+            $.ajax({
+                type: "POST",
+                url: "/api/purchase",
+                data: JSON.stringify(datas),
+                success: (data) => {
+                    if (data.res == 'true') {
+                        console.log(data);
+                        let gotos = data.goto;
+                        window.location.href = gotos;
+                    } else {
+                        alert("請先登入");
+                        window.location.href = "/login";
+                        return false;
+                    }
+                },
+                contentType: "application/json; charset=utf-8",
+                processData: false,
+                dataType: "json"
+            });
+        }
+    </script>
+</body>
+
+</html>

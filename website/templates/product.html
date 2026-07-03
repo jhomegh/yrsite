@@ -1,0 +1,43 @@
+{% macro product_design(product) %}
+<div class="pro" onclick="gogo('{{product.id}}')">
+    
+    <div class="product-image-wrapper">
+        <img class="shop-item-image" src="{{url_for('static', filename='images/Shop_Products/' + product.image_path)}}" alt="{{product.product_name}}">
+    </div>
+    
+    <div class="shop-items">
+        <div class="des">
+            <span class="carbon-tag">
+                <i class="fa-solid fa-leaf"></i> {{product.carbon_footprint}} t CO2e
+            </span>
+            
+            <span class="shop-item-title">
+                <h5>{{product.product_name}}</h5>
+            </span>
+            
+            <div class="star">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            
+            <div class="shop-item-details">
+                <span class="shop-item-price">
+                    <h4>${{product.price}}</h4>
+                </span>
+                
+                <div class="cart" onclick="event.stopPropagation();">
+                    <form action="/add_to_cart" method="POST">
+                        <input type="hidden" name="product_id" value="{{product.id}}" />
+                        <button type="submit" class="apple-cart-btn">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endmacro %}

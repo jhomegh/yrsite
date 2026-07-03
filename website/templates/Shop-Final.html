@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - YR Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        /* --- 全域設定 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", sans-serif;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        /* --- 1. 毛玻璃導覽列 --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(22, 22, 23, 0.8); 
+            backdrop-filter: blur(20px);       
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10000;                    
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar_container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 100%;
+        }
+
+        .nav-inner-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            height: 18px; 
+            filter: brightness(0) invert(1);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 40px; 
+        }
+
+        .navbar ul li a {
+            color: #f5f5f7;
+            font-size: 14px;
+            opacity: 0.8;
+            text-decoration: none;
+        }
+
+        .navbar ul li a:hover { opacity: 1; }
+
+        .navbar_icons a {
+            color: #f5f5f7;
+            font-size: 13px;
+            position: relative;
+        }
+
+        .quantity {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #0071e3; 
+            color: white;
+            font-size: 9px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 14px;
+        }
+
+        /* --- 2. 商城主標題 --- */
+        .shop-header {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 90px 22px 20px 22px;
+        }
+
+        .shop-header h1 { font-size: 40px; font-weight: 700; display: inline-block; }
+        .shop-header span { font-size: 40px; font-weight: 700; color: #86868b; }
+
+        /* --- 3. 商品格狀展示區（100% 閉合結構） --- */
+        .section-p1 {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 20px 22px 100px 22px;
+        }
+
+        .pro-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); 
+            gap: 24px;
+        }
+
+        /* --- 🎨 4. 蘋果風商品卡片核心樣式 --- */
+        .pro {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pro:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .product-image-wrapper {
+            width: 100%;
+            height: 220px;
+            background-color: #fcfcfd;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .shop-item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .des {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* 永續碳足跡優雅標籤 */
+        .carbon-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1d712a;
+            background: #e8f5e9;
+            padding: 3px 8px;
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+
+        .shop-item-title h5 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d1d1f;
+            line-height: 1.3;
+        }
+
+        .star {
+            font-size: 11px;
+            color: #ffb100;
+            margin: 2px 0;
+        }
+
+        .shop-item-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .shop-item-price h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        /* 蘋果風小藍圓角購物按鈕 */
+        .apple-cart-btn {
+            background-color: #0071e3;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .apple-cart-btn i {
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .apple-cart-btn:hover {
+            background-color: #0077ed;
+            transform: scale(1.05);
+        }
+
+        /* --- 5. 頁尾 --- */
+        #footer {
+            background-color: #000000;
+            padding: 60px 22px 40px 22px;
+            text-align: center;
+        }
+
+        .footer_content a { margin: 0 16px; color: #86868b; }
+        .footer_content a:hover { color: #ffffff; }
+        .copyright { margin-top: 30px; font-size: 11px; color: #424245; }
+
+        @media (max-width: 768px) {
+            .navbar ul { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar_container">
+            <div class="nav-inner-flex">
+                <a href="{{url_for('views.home')}}">
+                    <img src="{{ url_for('static', filename='images/logo.png')}}" class="logo" alt="Logo">
+                </a>
+                <ul>
+                    <li><a href="{{url_for('views.home')}}">首頁</a></li>
+                    <li><a href="{{url_for('views.about')}}">About</a></li>
+                    <li><a href="{{url_for('auth.shop')}}">商城</a></li>
+                    <li><a href="{{url_for('views.contact')}}">聯絡我們</a></li>
+                    <li><a href="{{url_for('auth.login')}}">{{lgin}}</a></li>
+                </ul>
+                <div class="navbar_icons">
+                    <a href="{{url_for('auth.Shopping_Cart')}}">
+                        <i class="fa-solid fa-bag-shopping fa-lg"></i>
+                        <span class="quantity"><i class="fa-solid fa-exclamation"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shop-header">
+        <h1>精選策劃。</h1><span>遇見你心儀的經典。</span>
+    </div>
+
+    <section id="product1" class="section-p1">
+        <div class="pro-container">
+            {% block content %}{% endblock %}
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="footer_content">
+            <a href="https://www.youtube.com/watch?v=ZCBdne4siKc" target="_blank"><i class="fa-brands fa-square-youtube fa-xl"></i></a>
+            <a href="https://www.instagram.com/danielleguizio/" target="_blank"><i class="fa-brands fa-square-instagram fa-xl"></i></a>
+            <a href="https://www.facebook.com/DANIELLEGUIZIOOfficial/" target="_blank"><i class="fa-brands fa-square-facebook fa-xl"></i></a>
+            <a href="https://twitter.com/danielleguizio" target="_blank"><i class="fa-brands fa-square-twitter fa-xl"></i></a>
+            <div class="copyright">Copyright © 2026 YR Studio.</div>
+        </div>
+    </footer>
+
+    <script>
+        function gogo(idd) {
+            window.location.href = '/product_info/' + String(idd);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Giuly's Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 引入蘋果標準的高級感無襯線字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <style>
+        /* --- 蘋果官方全域設定 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Helvetica", "Arial", "Inter", sans-serif;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #f5f5f7; /* 關於我們頁面採用經典蘋果明亮淺灰底 */
+            color: #1d1d1f;            /* 官方深灰黑字體 */
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        /* --- 1. 頂部全域毛玻璃導覽列 (與先前頁面完全一致) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(22, 22, 23, 0.8); 
+            backdrop-filter: blur(20px);       
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10000;                    
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar_container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 100%;
+        }
+
+        .nav-inner-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 18px; 
+            filter: brightness(0) invert(1); /* 純白精緻 Logo */
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 40px; 
+        }
+
+        .navbar ul li a {
+            color: #f5f5f7;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .navbar ul li a:hover {
+            opacity: 1;
+        }
+
+        .navbar_icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar_icons a {
+            color: #f5f5f7;
+            font-size: 13px;
+            opacity: 0.8;
+            position: relative;
+        }
+
+        .quantity {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #0071e3; 
+            color: white;
+            font-size: 9px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 14px;
+        }
+
+        /* --- 2. 滿版主視覺大圖區 --- */
+        .banner {
+            width: 100%;
+            padding-top: 48px; /* 避開固定導覽列 */
+            background-color: #000000; /* 大圖背景襯黑，製造視覺張力 */
+        }
+
+        .About-image {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .Collage {
+            width: 100%;
+            max-height: 550px;
+            object-fit: cover; /* 滿版裁切填充 */
+            display: block;
+        }
+
+        /* --- 3. 核心內容區（文案與版面編排） --- */
+        .About-text {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 24px; /* 移除 <br>，純靠 padding 推出優雅呼吸感 */
+            text-align: center;
+        }
+
+        .Title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #1d1d1f;
+            margin-bottom: 24px;
+        }
+
+        .Sub-Title {
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.15;
+            color: #1d1d1f;
+            margin-top: 60px; /* 取代原先多個 <br> */
+            margin-bottom: 20px;
+        }
+
+        /* 移除傳統橫線，改用蘋果式的極簡美學 */
+        .Line {
+            display: none;
+        }
+
+        .About-paragraph {
+            font-size: 19px;
+            line-height: 1.5;
+            font-weight: 400;
+            color: #6e6e73; /* 蘋果標準精緻副文本灰色 */
+            margin-bottom: 32px;
+            text-align: justify; /* 讓長段落兩端對齊更像雜誌排版 */
+        }
+
+        /* 按鈕置中容器 */
+        .button_location {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        /* 蘋果經典圓角膠囊按鈕 */
+        #b1 {
+            background-color: #0071e3;
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 17px;
+            font-weight: 400;
+            border-radius: 980px; 
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        #b1:hover {
+            background-color: #0077ed;
+            transform: scale(1.02);
+        }
+
+        /* --- 4. 高級產品相片牆 (CSS Grid 網格系統) --- */
+        #container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px 100px 24px;
+        }
+
+        .img-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 經典 4 欄網格 */
+            gap: 20px; /* 乾淨、等寬的間距 */
+        }
+
+        .img-gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 18px; /* 蘋果招牌大圓角 */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); /* 輕微高質感陰影 */
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s;
+        }
+
+        /* 滑鼠懸停時的優雅浮起效果 */
+        .img-gallery img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        #main {
+            padding: 0;
+        }
+
+        /* --- 5. 蘋果精緻深色頁尾 (與前幾頁完全對齊) --- */
+        #footer {
+            background-color: #000000;
+            border-top: 1px solid #1c1c1e;
+            padding: 60px 22px 40px 22px;
+            text-align: center;
+        }
+
+        .footer_content {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .footer_content a {
+            margin: 0 16px;
+            color: #86868b;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+
+        .footer_content a:hover {
+            color: #ffffff;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #424245;
+        }
+
+        /* 響應式佈局：手機與平板優化 */
+        @media (max-width: 992px) {
+            .img-gallery {
+                grid-template-columns: repeat(3, 1fr); /* 平板改為 3 欄 */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .Title {
+                font-size: 36px;
+            }
+            .Sub-Title {
+                font-size: 26px;
+                margin-top: 40px;
+            }
+            .About-paragraph {
+                font-size: 16px;
+            }
+            .img-gallery {
+                grid-template-columns: repeat(2, 1fr); /* 手機改為 2 欄 */
+                gap: 12px;
+            }
+            .img-gallery img {
+                height: 180px;
+                border-radius: 12px;
+            }
+            .navbar ul {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. 置頂全域導覽列 -->
+    <nav class="navbar">
+        <div class="navbar_container">
+            <div class="nav-inner-flex">
+                <a href="{{url_for('views.home')}}" class="logo-link">
+                    <img src="{{ url_for('static', filename='images/logo.png')}}" class="logo" alt="Logo">
+                </a>
+                <ul>
+                    <li><a href="{{url_for('views.home')}}">首頁</a></li>
+                    <li><a href="{{url_for('views.about')}}">About</a></li>
+                    <li><a href="{{url_for('auth.shop')}}">商城</a></li>
+                    <li><a href="{{url_for('views.contact')}}">聯絡我們</a></li>
+                    <li><a href="{{url_for('auth.login')}}">{{lgin}}</a></li>
+                </ul>
+                <div class="navbar_icons">
+                    <a href="{{url_for('auth.Shopping_Cart')}}">
+                        <i class="fa-solid fa-bag-shopping fa-lg"></i>
+                        <span class="quantity"><i class="fa-solid fa-exclamation"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. 頂部主視覺無邊框大圖 -->
+    <header class="banner">
+        <div class="About-image">
+            <img src="{{ url_for('static', filename='images/About-Collage.png')}}" class="Collage" alt="Brand Collage">
+        </div>
+    </header>
+
+    <!-- 3. 品牌內文故事（依靠優雅留白排版） -->
+    <div class="About-text">
+        <h1 class="Title">About the brand</h1>
+        <p class="About-paragraph">
+            Giuly's Studio presents itself as a reference point for fashion targeting this increasingly demanding public and, in just 2 years, we have consolidated our brand image in 3 shops around Wales. We have been able to provide sustainable fashion in Cardiff, Bristol and Newport and look forward to opening our new store this summer in London, targeting a new market. We take great pride in offering high-quality and eco-friendly clothing options for our customers.
+        </p>
+        
+        <div class="button_location">
+            <a href="{{url_for('views.contact')}}">
+                <button type="button" id="b1">CONTACT US</button>
+            </a>
+        </div>
+
+        <h2 class="Sub-Title">Target group</h2>
+        <p class="About-paragraph">
+            Our public is characterized by adventurous young people, who are aware of the latest trends and are interested in taking care of our environment for future generations. We believe we can change the world one heart, one purchase and one item at a time.
+        </p>
+    </div>
+
+    <!-- 4. 高級 4 欄相片牆矩陣 -->
+    <div id="container">
+        <div class="img-gallery">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img1.jpg')}}" alt="Gallery 1">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img2.png')}}" alt="Gallery 2">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img3.jpg')}}" alt="Gallery 3">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img4.jpg')}}" alt="Gallery 4">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img5.jpg')}}" alt="Gallery 5">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img6.jpg')}}" alt="Gallery 6">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img7.jpg')}}" alt="Gallery 7">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img8.jpg')}}" alt="Gallery 8">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img9.jpg')}}" alt="Gallery 9">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img10.jpg')}}" alt="Gallery 10">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img11.jpeg')}}" alt="Gallery 11">
+            <img src="{{ url_for('static', filename='images/About_Gallery/img12.jpeg')}}" alt="Gallery 12">
+        </div>
+        <div id="main"></div>
+    </div>
+
+    <!-- 5. 純黑極簡全域頁尾 -->
+    <footer id="footer">
+        <div class="footer_content">
+            <a href="https://www.youtube.com/watch?v=ZCBdne4siKc" target="_blank"><i class="fa-brands fa-square-youtube fa-xl"></i></a>
+            <a href="https://www.instagram.com/danielleguizio/" target="_blank"><i class="fa-brands fa-square-instagram fa-xl"></i></a>
+            <a href="https://www.facebook.com/DANIELLEGUIZIOOfficial/" target="_blank"><i class="fa-brands fa-square-facebook fa-xl"></i></a>
+            <a href="https://twitter.com/danielleguizio" target="_blank"><i class="fa-brands fa-square-twitter fa-xl"></i></a>
+            
+            <div class="copyright">
+                Copyright © 2026 YR Studio. 保留一切權利。 隱私權政策 | 條款與條件
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YR Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <style>
+        /* --- 蘋果官方全域設定 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", "Helvetica", "Arial", "Inter", sans-serif;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #000000; /* 首頁採用蘋果最震撼的「極致黑」主題 */
+            color: #f5f5f7;            /* 字體改為高對比白/淺灰 */
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        /* --- 1. 頂部全域毛玻璃導覽列 (與商品頁完全一致) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(22, 22, 23, 0.8); 
+            backdrop-filter: blur(20px);       
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10000;                    
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* 暗色系細微邊框 */
+        }
+
+        .navbar_container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 100%;
+        }
+
+        .nav-inner-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 18px; 
+            filter: brightness(0) invert(1); /* 確保 Logo 呈現精緻高質感純白 */
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 40px; 
+        }
+
+        .navbar ul li a {
+            color: #f5f5f7;
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .navbar ul li a:hover {
+            opacity: 1;
+        }
+
+        .navbar_icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar_icons a {
+            color: #f5f5f7;
+            font-size: 13px;
+            opacity: 0.8;
+            position: relative;
+        }
+
+        .quantity {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #0071e3; 
+            color: white;
+            font-size: 9px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 14px;
+        }
+
+        /* --- 2. 蘋果招牌巨型全螢幕橫幅 (Hero Section) --- */
+        .banner {
+            min-height: 90vh; /* 佔據大部分螢幕高度 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 48px; /* 留出導覽列高度 */
+            background: radial-gradient(circle at center, #1c1c1e 0%, #000000 100%); /* 舞台光暈感 */
+            text-align: center;
+        }
+
+        .Home-Message {
+            max-width: 750px;
+            padding: 0 20px;
+            animation: appleFadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* 巨型蘋果風標題 */
+        .Title {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.07;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%); /* 高級金屬漸層字 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* 亮色副標題 */
+        .Sub-Title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2997ff; /* 蘋果亮眼天空藍 */
+            margin-bottom: 24px;
+        }
+
+        /* 移除原本突兀的橫線，改用優雅的留白 */
+        .Line {
+            display: none;
+        }
+
+        /* 敘述文字改為寬鬆、高閱讀性的蘋果灰 */
+        .Home-paragraph {
+            font-size: 19px;
+            line-height: 1.4211;
+            font-weight: 400;
+            color: #86868b;
+            margin-bottom: 35px;
+            padding: 0 40px;
+        }
+
+        /* 蘋果經典雙動態連結按鈕區 */
+        .cta-action-group {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            align-items: center;
+        }
+
+        /* 主要動作按鈕（藍色膠囊按鈕） */
+        #b1 {
+            background-color: #0071e3;
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            font-size: 17px;
+            font-weight: 400;
+            border-radius: 980px; /* 完美膠囊圓角 */
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        #b1:hover {
+            background-color: #0077ed;
+            transform: scale(1.02);
+        }
+
+        /* 次要動作按鈕（網頁常出現的箭頭連結） */
+        .btn-link-more {
+            font-size: 17px;
+            color: #2997ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .btn-link-more:hover {
+            text-decoration: underline;
+        }
+
+        /* --- 3. 預留次級區塊容器 --- */
+        #container {
+            max-width: 100%;
+            background-color: #f5f5f7; /* 轉折到下個產品矩陣時換成經典淺灰 */
+        }
+
+        #main {
+            padding: 0;
+        }
+
+        /* --- 4. 蘋果精緻深色頁尾 --- */
+        #footer {
+            background-color: #000000;
+            border-top: 1px solid #1c1c1e;
+            padding: 60px 22px 40px 22px;
+            text-align: center;
+        }
+
+        .footer_content {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .footer_content a {
+            margin: 0 16px;
+            color: #86868b;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+
+        .footer_content a:hover {
+            color: #ffffff;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #424245;
+        }
+
+        /* 蘋果標牌的優雅淡入動畫 */
+        @keyframes appleFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 響應式：手機板優化 */
+        @media (max-width: 768px) {
+            .Title {
+                font-size: 40px;
+            }
+            .Sub-Title {
+                font-size: 22px;
+            }
+            .Home-paragraph {
+                font-size: 16px;
+                padding: 0;
+            }
+            .navbar ul {
+                display: none; /* 手機端隱藏主選單 */
+            }
+            .banner {
+                min-height: 80vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar_container">
+            <div class="nav-inner-flex">
+                <a href="{{url_for('views.home')}}" class="logo-link">
+                    <img src="{{ url_for('static', filename='images/logo.png')}}" class="logo" alt="Logo">
+                </a>
+                <ul>
+                    <li><a href="{{url_for('views.home')}}">首頁</a></li>
+                    <li><a href="{{url_for('views.about')}}">About</a></li>
+                    <li><a href="{{url_for('auth.shop')}}">商城</a></li>
+                    <li><a href="{{url_for('views.contact')}}">聯絡我們</a></li>
+                    <li><a href="{{url_for('auth.login')}}">{{lgin}}</a></li>
+                </ul>
+                <div class="navbar_icons">
+                    <a href="{{url_for('auth.Shopping_Cart')}}">
+                        <i class="fa-solid fa-bag-shopping fa-lg"></i>
+                        <span class="quantity"><i class="fa-solid fa-exclamation"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="banner">
+        <div class="Home-Message">
+            <h1 class="Title">This is your daily, our duty</h1>
+            <h2 class="Sub-Title">We got you.</h2>
+            
+            <p class="Home-paragraph">
+                YR Studio 是一個專注於「品質高於量產」的永續時尚品牌。我們精心設計每一件衣物，使其經久耐穿。因為你值得擁有的，不是洗十次就報銷的短暫快時尚，而是能陪伴你長久、值得託付的質感經典。
+            </p>
+            
+            <div class="cta-action-group">
+                <a href="{{url_for('auth.shop')}}">
+                    <button type="button" id="b1">立即選購</button>
+                </a>
+                <a href="{{url_for('views.about')}}" class="btn-link-more">
+                    進一步了解 YR Studio <i class="fa-solid fa-chevron-right fa-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div id="container">
+        <main id="main">
+            </main>
+    </div>
+
+    <footer id="footer">
+        <div class="footer_content">
+            <a href="https://www.youtube.com/watch?v=ZCBdne4siKc" target="_blank"><i class="fa-brands fa-square-youtube fa-xl"></i></a>
+            <a href="https://www.instagram.com/danielleguizio/" target="_blank"><i class="fa-brands fa-square-instagram fa-xl"></i></a>
+            <a href="https://www.facebook.com/DANIELLEGUIZIOOfficial/" target="_blank"><i class="fa-brands fa-square-facebook fa-xl"></i></a>
+            <a href="https://twitter.com/danielleguizio" target="_blank"><i class="fa-brands fa-square-twitter fa-xl"></i></a>
+            
+            <div class="copyright">
+                Copyright © 2026 YR Studio. 保留一切權利。 隱私權政策 | 條款與條件
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

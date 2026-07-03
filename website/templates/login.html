@@ -1,0 +1,154 @@
+{% extends "auth_base.html" %}
+{% block title %}Login - Giuly's Studio{% endblock %}
+
+{% block content %}
+<style>
+    /* --- 1. 滿版背景與居中容器 --- */
+    .textbox_login {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 150px); /* 動態計算扣除導覽列與頁尾的高度 */
+        padding: 40px 22px;
+        background-color: #f5f5f7; /* 蘋果招牌淺灰底色 */
+    }
+
+    /* --- 2. 仿 Apple ID 獨立白色懸浮卡片 --- */
+    .form_background {
+        background: #ffffff;
+        width: 100%;
+        max-width: 460px; /* 蘋果標準登入框黃金寬度 */
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.01);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .text_padd {
+        padding: 40px 44px; /* 呼吸感大留白 */
+    }
+
+    /* --- 3. 標題與標籤字體設定 --- */
+    .Title {
+        font-family: "SF Pro Display", "SF Pro Icons", "Helvetica Neue", sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: #1d1d1f;
+        margin-bottom: 32px;
+        letter-spacing: -0.015em;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6e6e73; /* 官方灰 */
+        margin-bottom: 8px;
+        padding-left: 2px;
+    }
+
+    /* --- 4. 蘋果風無邊框微陰影輸入框 --- */
+    .form-control {
+        width: 100%;
+        height: 46px;
+        padding: 12px 16px;
+        font-size: 15px;
+        color: #1d1d1f;
+        background-color: #ffffff;
+        border: 1px solid #d2d2d7; /* 蘋果標準淺灰細邊 */
+        border-radius: 10px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* 輸入框聚焦時的靈動藍色光暈 */
+    .form-control:focus {
+        border-color: #0071e3;
+        box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+    }
+
+    /* 調整 Placeholder 的字體顏色 */
+    .form-control::placeholder {
+        color: #b6b6bb;
+        font-weight: 300;
+    }
+
+    /* --- 5. 蘋果招牌大藍膠囊按鈕 --- */
+    #b1 {
+        width: 100%;
+        height: 48px;
+        background-color: #0071e3; /* 蘋果經典主色藍 */
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #b1:hover {
+        background-color: #0077ed; /* 懸浮微亮 */
+    }
+
+    #b1:active {
+        transform: scale(0.98); /* 點擊壓下體感反饋 */
+    }
+
+    /* 響應式優化：手機板微調留白 */
+    @media (max-width: 480px) {
+        .text_padd {
+            padding: 32px 24px;
+        }
+        .Title {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<div class="textbox_login">
+    <div class="form_background">
+        <div class="text_padd">
+            
+            <form method="POST">
+                <h3 class="Title" align="center">登入 YR Studio</h3>
+                
+                <div class="form-group">
+                    <label for="email">電子郵件地址</label>
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        id="email" 
+                        name="email" 
+                        placeholder="example@email.com"
+                        required
+                    />
+                </div>
+            
+                <div class="form-group">
+                    <label for="password">密碼</label>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        id="password" 
+                        name="password" 
+                        placeholder="請輸入密碼"
+                        required
+                    />
+                </div>
+            
+                <button type="submit" id="b1">登入</button>
+            </form>
+            </div>
+    </div>
+</div>
+{% endblock %}
